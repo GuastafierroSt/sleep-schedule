@@ -1,7 +1,164 @@
+<p>
+  <h1>🇬🇧 Sleep Schedule – Auto Shutdown Scheduler</h1>
+  Sleep Schedule is a Windows desktop application that allows you to:
+
+<ul>
+  <li>Shut down the PC after a configurable number of minutes (one-time shutdown)</li>
+  <li>Schedule one or more recurring automatic shutdowns (weekly scheduler)</li>
+  <li>Create, edit, and delete schedules using the Windows Task Scheduler</li>
+  <li>Store and manage all configurations locally through a JSON file</li>
+</ul>
+
+The goal is to provide a simple and intuitive tool with a modern dark-mode interface powered by  
+<a href="https://customtkinter.tomschimansky.com/documentation/">CustomTkinter</a>.
+</p>
+<hr>
+
+<p>
+  <h1>✨ Main Features</h1>
+
+  Sleep Schedule offers two core functionalities:
+
+<ul>
+  <li>
+    <h2>🔌 Immediate Shutdown</h2>
+    <p>You can set a timer to automatically shut down the computer within a range of 1 to 180 minutes.<br>
+      The system asks for confirmation before executing the action, then triggers the shutdown through
+      the Windows command <code>shutdown -s -t [seconds]</code>.
+    </p>
+  </li>
+  <li>
+    <h2>🗓️ Recurring Schedule Creation</h2>
+    <p>Each schedule can be configured with:
+      <ul>
+        <li>Unique name</li>
+        <li>Days of the week (collapsible multiselect)</li>
+        <li>Time (hours and minutes)</li>
+      </ul>
+      Each schedule corresponds to a dedicated entry in the Windows Task Scheduler.
+    </p>
+  </li>
+</ul>
+
+</p>
+<hr>
+
+<p>
+  <h1>🧩 Schedule Management (CRUD)</h1>
+
+  In addition to creation, the app provides full management of existing schedules.  
+  Inside the <b>Manage Schedules</b> section, you can:
+
+  <ul>
+    <li>View all saved schedules</li>
+    <li>Edit an existing schedule</li>
+    <li>Delete a schedule</li>
+  </ul>
+
+  Every operation is mirrored in the Windows <b>Task Scheduler</b>, ensuring full synchronization
+  between the graphical interface and the system’s scheduled tasks.
+</p>
+
+<hr>
+
+<p>
+  <h1>🏗️ Project Architecture</h1>
+
+  <p>The application is composed of several Python modules, each with a clear responsibility:</p>
+
+  <pre>
+sleep-schedule-app/
+├── CTkCollapsibleMultiSelect.py     # Collapsible multiselect widget
+├── CTkMultiSelect.py                # Additional multiselect components
+├── launcher.py                      # App launcher with admin privileges
+├── shutdown.py                      # Main graphical interface
+├── schedule_manager.py              # CRUD logic and JSON persistence
+├── windows_scheduler.py             # Integration with Windows Task Scheduler
+│── schedules.json                           # Local schedule storage
+│── icon.ico / icon-dark.ico                 # Application icons
+│── build.bat                                # Build script for generating the .exe
+│── /dist                                    # Folder containing the final executable
+│── /build                                   # Temporary build files
+│── /__pycache__                              # Python cache files
+  </pre>
+</p>
+
+<hr>
+
+<p>
+  <h1>▶️ Running the Application (Development Mode)</h1>
+
+  <ol>
+    <li>Clone the repository from GitHub</li>
+    <li>Install the required Python dependencies:
+      <pre>pip install customtkinter CTkMessagebox</pre>
+    </li>
+    <li>Run the launcher (ensures administrator privileges):
+      <pre>python launcher.py</pre>
+    </li>
+  </ol>
+
+  <p><b>Note:</b> Always start the app through <code>launcher.py</code> to ensure the necessary
+  permissions for creating, modifying, and deleting scheduled tasks.</p>
+</p>
+
+<hr>
+
+<p>
+  <h1>🔧 Requirements</h1>
+
+  <p>The application requires the following:</p>
+
+  <ul>
+    <li>Windows 10 or Windows 11</li>
+    <li>Python 3.12 – 3.14 installed</li>
+    <li>Administrator privileges (required to interact with Task Scheduler)</li>
+    <li>The following Python packages:
+      <pre>pip install customtkinter CTkMessagebox</pre>
+    </li>
+  </ul>
+</p>
+
+<hr>
+
+<p>
+  <h1>🏗️ Building the .exe File</h1>
+
+  <p>The application can be converted into a Windows executable using PyInstaller.  
+  The process is fully automated through the <code>build.bat</code> script.</p>
+
+  <p><b>To generate the .exe file:</b></p>
+  <pre>build.bat</pre>
+
+  <p>The final executable will be available at:</p>
+  <pre>/dist/Sleep Schedule.exe</pre>
+
+  <p>This standalone executable can be run on any Windows machine without installing Python.</p>
+</p>
+
+<hr>
+
+<p>
+  <h1>🔒 Administrator Privileges</h1>
+
+  <p>
+    The app must run with elevated permissions to:
+  </p>
+  <ul>
+    <li>Create tasks in the Windows Task Scheduler</li>
+    <li>Modify existing tasks</li>
+    <li>Delete tasks</li>
+  </ul>
+
+  <p>
+    The <code>launcher.py</code> script automatically checks for elevation and,
+    if necessary, restarts the application with administrator rights.
+  </p>
+</p>
 
 
 <p>
-  <h1>📘 Sleep Schedule – Auto Shutdown Scheduler</h1>
+  <h1>🇮🇹 Sleep Schedule – Auto Shutdown Scheduler</h1>
   Sleep Schedule è un'applicazione desktop per Windows che permette di:
 
 <ul>
