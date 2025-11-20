@@ -149,19 +149,3 @@ sleep-schedule-app/
     riavvia automaticamente l’applicazione in modalità amministratore.
   </p>
 </p>
-
-<hr>
-
-<p>
-  <h1>🧰 Funzionamento tecnico</h1>
-
-  <p>L’app memorizza le configurazioni localmente nel file:</p>
-  <pre>schedules.json</pre>
-
-  <p>Ogni operazione CRUD viene eseguita in due livelli:</p>
-
-  <ul>
-    <li><b>Livello locale:</b> salvataggio su <code>schedules.json</code></li>
-    <li><b>Livello di sistema:</b> creazione/modifica/cancellazione del Task Scheduler tramite PowerShell</li>
-  </ul>
-</p>
