@@ -1,2 +1,5 @@
 __pycache__
 schedules.json
+build
+dist
+Sleep Schedule.spec
