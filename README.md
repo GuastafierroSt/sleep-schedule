@@ -1,0 +1,1 @@
+Per generare il file .exe basta eseguire il file build.bat, l'exe si troverà poi nella cartella /dist/Sleep Schedule.exe

@@ -23,16 +23,16 @@ if exist "build" (
 )
 
 REM Cancella il file .spec
-if exist "Auto Shutdown.spec" (
-    del /q "Auto Shutdown.spec"
-    echo - Auto Shutdown.spec rimosso
+if exist "Sleep Schedule.spec" (
+    del /q "Sleep Schedule.spec"
+    echo - Sleep Schedule.spec rimosso
 ) else (
-    echo - Auto Shutdown.spec non presente
+    echo - Sleep Schedule.spec non presente
 )
 
 echo.
 echo Compilazione in corso...
-py -m PyInstaller --clean --onefile --windowed --icon=icon-dark.ico --name "Auto Shutdown" launcher.py
+py -m PyInstaller --clean --onefile --windowed --icon=icon-dark.ico --name "Sleep Schedule" launcher.py
 
 echo.
 echo ================================
@@ -40,6 +40,6 @@ echo      COMPILAZIONE COMPLETATA
 echo ================================
 echo.
 echo Il file EXE e' stato generato in:
-echo   .\dist\Auto Shutdown.exe
+echo   .\dist\Sleep Schedule.exe
 echo.
 pause
