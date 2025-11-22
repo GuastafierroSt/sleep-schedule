@@ -1,7 +1,7 @@
 import subprocess
 
 # Cartella nel Task Scheduler (Opzione A)
-TASK_FOLDER = "\\AutoShutdown\\"
+TASK_FOLDER = "\\ShutdownSchedule\\"
 
 MAPPA_GIORNI = {
     "Lunedì": "Monday",
@@ -39,7 +39,7 @@ def _run_powershell(cmd: str):
 def crea_task(schedule_id: str, giorni: list[str], orario: str):
     """
     Crea un task Windows con nome = schedule_id
-    nella cartella \\AutoShutdown\\
+    nella cartella \\ShutdownSchedule\\
 
     Ritorna (ok: bool, msg: str)
     """
@@ -53,7 +53,16 @@ def crea_task(schedule_id: str, giorni: list[str], orario: str):
     cmd = f"""
 $action = New-ScheduledTaskAction -Execute "shutdown.exe" -Argument "-s -t 0";
 $trigger = New-ScheduledTaskTrigger -Weekly -DaysOfWeek {giorni_str} -At "{orario}";
-Register-ScheduledTask -TaskName "{schedule_id}" -TaskPath "{TASK_FOLDER}" -Action $action -Trigger $trigger -RunLevel Highest -Force;
+$principal = New-ScheduledTaskPrincipal -UserId "$env:USERNAME" -LogonType S4U -RunLevel Highest;
+
+Register-ScheduledTask `
+    -TaskName "{schedule_id}" `
+    -TaskPath "{TASK_FOLDER}" `
+    -Action $action `
+    -Trigger $trigger `
+    -Principal $principal `
+    -Settings (New-ScheduledTaskSettingsSet -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries -MultipleInstances IgnoreNew) `
+    -Force;
 """
 
     return _run_powershell(cmd)
@@ -62,7 +71,7 @@ Register-ScheduledTask -TaskName "{schedule_id}" -TaskPath "{TASK_FOLDER}" -Acti
 def elimina_task(schedule_id: str):
     """
     Elimina un task Windows con nome = schedule_id
-    dalla cartella \\AutoShutdown\\
+    dalla cartella \\ShutdownSchedule\\
     """
     cmd = f"""
 Unregister-ScheduledTask -TaskName "{schedule_id}" -TaskPath "{TASK_FOLDER}" -Confirm:$false;
